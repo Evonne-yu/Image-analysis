@@ -1,0 +1,2 @@
+# No third-party runtime dependencies are required.
+# The app runs on Python 3.11+ standard library.

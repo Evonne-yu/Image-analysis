@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>監理檢驗 AI 影像稽核輔助系統</title>
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <header class="hero">
+    <div>
+      <p class="eyebrow">Vehicle Inspection AI Audit</p>
+      <h1>監理檢驗動態影像 AI 辨識與稽核自動化輔助系統</h1>
+      <p>匯入監理資料與 AI 觀測結果，自動比對車牌、廠牌、車體樣式、顏色與燈號狀態，產生異常警示與稽核報表。</p>
+    </div>
+    <a class="button" href="#audit">開始查核</a>
+  </header>
+
+  <main>
+    <section class="grid stats" id="requirements"></section>
+
+    <section class="panel" id="audit">
+      <h2>單筆車輛稽核</h2>
+      <form id="auditForm" class="form-grid">
+        <label>監理車牌 <input name="plate" value="ABC-1234" required /></label>
+        <label>AI 車牌 <input name="ai_plate" value="ABC-1234" /></label>
+        <label>監理廠牌 <input name="brand" value="Toyota" required /></label>
+        <label>AI 廠牌 <input name="ai_brand" value="Toyota" /></label>
+        <label>車體樣式 <input name="body_type" value="轎式" required /></label>
+        <label>AI 車體樣式 <input name="ai_body_type" value="轎式" /></label>
+        <label>車身顏色 <input name="color" value="白" required /></label>
+        <label>AI 車身顏色 <input name="ai_color" value="白" /></label>
+        <label>大燈狀態 <select name="headlight"><option>on</option><option>off</option></select></label>
+        <label>AI 大燈狀態 <select name="ai_headlight"><option>on</option><option>off</option></select></label>
+        <label>煞車燈狀態 <select name="brake_light"><option>on</option><option>off</option></select></label>
+        <label>AI 煞車燈狀態 <select name="ai_brake_light"><option>on</option><option>off</option></select></label>
+        <label>方向燈狀態 <select name="turn_signal"><option>off</option><option>left</option><option>right</option><option>hazard</option></select></label>
+        <label>AI 方向燈狀態 <select name="ai_turn_signal"><option>off</option><option>left</option><option>right</option><option>hazard</option></select></label>
+        <label>攝影機數量 <input name="camera_count" type="number" min="1" max="8" value="4" /></label>
+        <label>影片連結 <input name="video_links" value="camera-1.mp4,camera-2.mp4,camera-3.mp4,camera-4.mp4" /></label>
+        <button type="submit">產生稽核結果</button>
+      </form>
+      <pre id="result" class="result">尚未執行。</pre>
+    </section>
+
+    <section class="panel">
+      <h2>CSV 批次匯入</h2>
+      <p>欄位支援 plate, brand, body_type, color, headlight, brake_light, turn_signal, camera_count 與 ai_* 觀測欄位。</p>
+      <textarea id="csvInput" rows="6">plate,brand,body_type,color,headlight,brake_light,turn_signal,camera_count,ai_plate,ai_brand,ai_body_type,ai_color,ai_headlight,ai_brake_light,ai_turn_signal
+ABC-1234,Toyota,轎式,白,on,on,off,4,ABC-1234,Toyota,轎式,白,on,on,off
+XYZ-8888,Honda,旅行式,黑,on,on,left,3,XYZ-8888,Nissan,旅行式,灰,on,off,left</textarea>
+      <button id="csvButton">批次稽核</button>
+    </section>
+
+    <section class="panel">
+      <div class="section-heading">
+        <h2>歷史稽核報表</h2>
+        <button id="refreshButton">重新整理</button>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>ID</th><th>車牌</th><th>狀態</th><th>分數</th><th>異常</th><th>建立時間</th></tr></thead>
+          <tbody id="reportsBody"></tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+  <script src="/app.js"></script>
+</body>
+</html>
